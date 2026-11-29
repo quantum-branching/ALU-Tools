@@ -1,6 +1,6 @@
-#include <luajit-2.1/lua.h>
-#include <luajit-2.1/lualib.h>
-#include <luajit-2.1/lauxlib.h>
+#include <lua.h>
+#include <lualib.h>
+#include <lauxlib.h>
 
 #include <stdio.h>
 #include <strings.h>
@@ -39,11 +39,6 @@ void lua(const char *start, const char * end) {
 }
 
 void read_command(const char *buffer) {
-	if(streq(buffer, "assembler")) {
-		lua(_binary_Assembler_lua_start, _binary_Assembler_lua_end);
-		return;
-	}
-
 	if(streq(buffer, "help")) {
 		puts("assembler - Assembles files according to a given ISA");
 		puts("isa - Assists in the creation of an ISA");
@@ -53,11 +48,24 @@ void read_command(const char *buffer) {
 		return;
 	}
 
+	if(streq(buffer, "clear")) {
+		if(system("clear")) {
+			system("cls");
+		}
+
+		return;
+	}
+
 	if(streq(buffer, "exit")) {
 		_exit(0);
 		return;
 	}
 
+	if(streq(buffer, "assembler")) {
+		lua(_binary_Assembler_lua_start, _binary_Assembler_lua_end);
+		return;
+	}
+	
 	if(streq(buffer, "isa")) {
 		lua(_binary_ISA_lua_start, _binary_ISA_lua_end);
 		return;
@@ -75,6 +83,7 @@ int main() {
 	puts("---------- Welcome to ALU-Tools! ----------");
 	puts("What tools would you like to use?");
 	printf("> ");
+	fflush(stdout);
 
 	char *buffer = malloc(PAGE_SIZE);
 	usize buffer_length = 0;
@@ -86,6 +95,7 @@ int main() {
 			// Handles user input
 			read_command(buffer);
 			printf("> ");
+			fflush(stdout);
 
 			buffer[0] = '\0';
 			buffer_length = 0;

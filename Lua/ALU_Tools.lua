@@ -7,6 +7,12 @@ function prompt(message)
 	return io.read()
 end
 
+function clear()
+	if not os.execute("clear") then
+		os.execute("cls")
+	end
+end
+
 -- Main Program
 function main()
 	print("---------- Welcome to ALU-Tools! ----------")
@@ -17,10 +23,13 @@ function main()
 
 		if buffer == "assembler" then
 			os.execute("luajit Assembler.lua")
+		elseif buffer == "clear" then
+			clear()
 		elseif buffer == "help" then
 			print("assembler - Assembles files according to a given ISA")
-			print("isa - Assists in the creation of an ISA")
+			print("clear - Clears the terminal")
 			print("exit - Leaves ALU-Tools")
+			print("isa - Assists in the creation of an ISA")
 			print("help - Prints this very help screen")
 			print("test - Generates test inputs and outputs")
 		elseif buffer == "exit" then

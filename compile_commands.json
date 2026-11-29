@@ -1,0 +1,15 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/cc",
+      "-c",
+      "-I/usr/include/luajit-2.1",
+      "-o",
+      "Lua.o",
+      "lua.c"
+    ],
+    "directory": "/home/quantum/Code/ALU_Tester",
+    "file": "/home/quantum/Code/ALU_Tester/lua.c",
+    "output": "/home/quantum/Code/ALU_Tester/Lua.o"
+  }
+]

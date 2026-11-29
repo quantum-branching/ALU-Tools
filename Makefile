@@ -1,7 +1,7 @@
-CC = gcc
+CC ?= gcc
 
-LUAFLAGS = $(shell pkg-config --cflags luajit)
-LDFLAGS = $(shell pkg-config --libs luajit)
+LUAFLAGS += $(shell pkg-config --cflags luajit)
+LDFLAGS += $(shell pkg-config --libs luajit)
 
 ALU-Tools: Lua.o Assembler.o ISA.o Test.o
 	$(CC) $^ $(LDFLAGS) -flto -o $@
