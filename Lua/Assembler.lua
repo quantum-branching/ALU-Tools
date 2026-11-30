@@ -6,7 +6,7 @@ end
 
 local function Assembler__intToBinary(n, bits)
 	if (not bits) then return "" end
-	if (not n) then return "0"*bits end
+	if (not n) then return String.rep("0", bits) end
 	
   local binary = ""
 	n = n % (2 ^ bits)
@@ -59,9 +59,9 @@ local function Assembler__replaceLine(line, definition, alias)
 	b = tonumber(b)
 	c = tonumber(c)
 
-	result = string.gsub(definition, "A+", Assembler__intToBinary(a, count(definition, "A")))
-	result = string.gsub(result, "B+", Assembler__intToBinary(b, count(definition, "B")))
-	result = string.gsub(result, "C+", Assembler__intToBinary(c, count(definition, "C")))
+	result = string.gsub(definition, "A+", Assembler__intToBinary(a, Assembler__count(definition, "A")))
+	result = string.gsub(result, "B+", Assembler__intToBinary(b, Assembler__count(definition, "B")))
+	result = string.gsub(result, "C+", Assembler__intToBinary(c, Assembler__count(definition, "C")))
 	
 	return result
 end
