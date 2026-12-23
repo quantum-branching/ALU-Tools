@@ -8,6 +8,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "C/Test.c"
+
+// #define USE_C
+
 #define PAGE_SIZE 4096
 #define streq(s1, s2) (strncasecmp(s1, s2, strlen(s2)) == 0)
 
@@ -18,7 +22,6 @@ extern const char _binary_Assembler_lua_end[];
 
 extern const char _binary_Test_lua_start[];
 extern const char _binary_Test_lua_end[];
-
 
 extern const char _binary_ISA_lua_start[];
 extern const char _binary_ISA_lua_end[];
@@ -72,7 +75,11 @@ void read_command(const char *buffer) {
 	}
 	
 	if(streq(buffer, "test")) {
+		#ifdef USE_C
+		test__main();
+		#else
 		lua(_binary_Test_lua_start, _binary_Test_lua_end);
+		#endif
 		return;
 	}
 	
